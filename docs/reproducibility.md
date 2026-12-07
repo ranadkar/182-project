@@ -2,13 +2,15 @@
 
 ## Frozen predictions
 
-The [CPU workflow](../README.md#reproduce-the-results) rebuilds the 300-prompt generation table, paired composition effects, matched MCQ discordances and direct-answer family analysis. Each analysis directory under [results](../when-to-act/results/) contains a readable `tables.md`, a `metrics.csv` and an unrounded `summary.json`. The generation, matched and control plots are written under `when-to-act/figures/{expanded-generation,matched-protocols,direct-answer-controls}/`. The same command rebuilds the six data tables in [tables.json](../when-to-act/paper/tables.json) and the five [manuscript figures](../when-to-act/paper/figures/). It checks their SHA-256 digests. To compile the PDF with Typst 0.14.2 and the bundled fonts, run from the repository root
+The [CPU workflow](../README.md#reproduce-the-results) rebuilds the 300-prompt generation table, paired composition effects, matched MCQ discordances and direct-answer family analysis. Each of these three [analysis directories](../when-to-act/results/) contains a readable `tables.md`, a `metrics.csv` and an unrounded `summary.json`. The generation, matched and control plots are written under `when-to-act/figures/{expanded-generation,matched-protocols,direct-answer-controls}/`. The same command rebuilds the six data tables in [tables.json](../when-to-act/paper/tables.json) and the five [manuscript figures](../when-to-act/paper/figures/). It verifies the tables and plotted contents. To compile the V1 PDF with Typst 0.14.2 and the bundled fonts, run from the repository root
 
 ```bash
 typst compile --creation-timestamp 0 --ignore-system-fonts --font-path when-to-act/paper/fonts when-to-act/paper/main.typ when-to-act/paper/paper.pdf
 ```
 
-The script checks the original prediction and loss digests, then compares regenerated numerical outputs with the frozen digests. The 2,000 percentile-bootstrap draws use the same multiplicities across models and protocols. Each draw resamples 272 source-question clusters, or 36 entire families for the control. Rates use the denominator in that draw, and adapter means give equal weight to the two fits. Intervals are conditional on those fits. PDF rendering can vary with platform font libraries. [Original records](../when-to-act/results/prediction-and-loss.sha256) · [Evaluation artifacts](../when-to-act/data/followup/outputs.sha256) · [Analysis protocol](../when-to-act/data/followup/protocol.md)
+The same CPU command also rebuilds the [V2 ablation table](../when-to-act/results/direct-answer-ablation/metrics.csv), checks its compact paper table, and replays its content scores and paired transitions from the frozen predictions and judgments. Both releases use strict SHA-256 checks on the frozen records and regenerated numerical outputs. The 2,000 percentile-bootstrap draws use the same multiplicities across models and protocols. Each draw resamples 272 source-question clusters, or 36 entire families for the control. Rates use the denominator in that draw, and adapter means give equal weight to the two fits. Intervals are conditional on those fits. PDF rendering can vary with platform font libraries. [Original records](../when-to-act/results/prediction-and-loss.sha256) · [Evaluation artifacts](../when-to-act/data/followup/outputs.sha256) · [Analysis protocol](../when-to-act/data/followup/protocol.md)
+
+The CPU workflow passed on native Windows 11 x64 with Python 3.12.12, Git’s `core.autocrlf=true` and the default Windows-1252 locale. Use the same README commands in PowerShell. The repository pins file line endings, and the analysis reads and writes UTF-8. SVG serialization can vary across platforms. When its byte digest differs, the checker compares the drawing with the checksum-verified Git version, including decoded heatmap pixels and path coordinates.
 
 ## GPU environment and data
 
@@ -46,24 +48,24 @@ Request access on the [adapter repository](https://huggingface.co/rajnadkarni/wh
 
 ```bash
 adapter_repo=rajnadkarni/when-to-act-qwen35-adapters
-adapter_rev=f20e7e53de1a76c2a22eca7770e31079be4a98be
+adapter_rev=98f927703e508dad1056eb21540fc55700a4e81e
 .venv/bin/hf download "$adapter_repo" --revision "$adapter_rev" \
-  --include 'non50-seed182/adapter_*' --local-dir checkpoints
+  --include 'non50-direct10-seed182/adapter_*' --local-dir checkpoints
 .venv/bin/python - <<'PY'
 from peft import PeftModel
 from wta.model import load_model
 
-model = PeftModel.from_pretrained(load_model(), "checkpoints/non50-seed182").eval()
+model = PeftModel.from_pretrained(load_model(), "checkpoints/non50-direct10-seed182").eval()
 print(model.is_loaded_in_4bit)
 PY
 ```
 
-The folders are `non0-seed182`, `non0-seed183`, `non10-seed182`, `non10-seed183`, `non25-seed182`, `non25-seed183`, `non50-seed182` and `non50-seed183`. Each contains `adapter_config.json` and `adapter_model.safetensors`. The [checkpoint audit](../when-to-act/results/expanded-generation/audit.json) records both SHA-256 digests for each fit.
+The [V2 Hub revision](https://huggingface.co/rajnadkarni/when-to-act-qwen35-adapters/tree/98f927703e508dad1056eb21540fc55700a4e81e) contains the eight original adapters and the new `non50-direct10-seed182` and `non50-direct10-seed183` folders. Each folder contains a PEFT configuration and adapter weights. The [V2 experiment directory](../when-to-act/results/direct-answer-ablation/) records both SHA-256 digests in each seed’s evaluation metadata. The original eight fits are also pinned at `f20e7e53de1a76c2a22eca7770e31079be4a98be`. [Original checkpoint audit](../when-to-act/results/expanded-generation/audit.json)
 
-For the **full evaluation from published weights**, fetch all eight and carry the corresponding training records into the new results directory. To train new weights instead, use the next section.
+For the **original evaluation from published weights**, fetch the original eight and carry the corresponding training records into the new results directory. To train new weights instead, use the next section.
 
 ```bash
-.venv/bin/hf download "$adapter_repo" --revision "$adapter_rev" \
+.venv/bin/hf download "$adapter_repo" --revision f20e7e53de1a76c2a22eca7770e31079be4a98be \
   --include 'non*/adapter_*' --local-dir checkpoints
 for run in non{0,10,25,50}-seed{182,183}; do
   mkdir -p "results/$run"

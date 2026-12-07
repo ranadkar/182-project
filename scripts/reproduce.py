@@ -4,11 +4,11 @@ import base64
 import hashlib
 import io
 import os
-from pathlib import Path
 import re
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 from PIL import Image
 
@@ -20,7 +20,7 @@ def svg_contents(data):
     root = ET.fromstring(data)
     href = "{http://www.w3.org/1999/xlink}href"
     for node in root.iter():
-        if node.tag == "{http://www.w3.org/2000/svg}path":
+        if node.tag == "{http://www.w3.org/2000/svg}path" and "d" in node.attrib:
             node.set("d", re.sub(r"(?<!\S)-0(?=\s|$)", "0", node.attrib["d"]))
         elif node.tag == "{http://www.w3.org/2000/svg}image":
             prefix, payload = node.attrib[href].split(",", 1)
@@ -31,9 +31,11 @@ def svg_contents(data):
                 node.set(href, f"{im.width}x{im.height}/{pixels}")
     # Content-derived marker and image IDs change with their serialization.
     ids = {}
-    return re.sub(r"\b(?:m|image)[0-9a-f]{10}\b",
-                  lambda m: ids.setdefault(m[0], f"asset{len(ids)}"),
-                  ET.tostring(root, encoding="unicode"))
+    return re.sub(
+        r"\b(?:m|image)[0-9a-f]{10}\b",
+        lambda m: ids.setdefault(m[0], f"asset{len(ids)}"),
+        ET.tostring(root, encoding="unicode"),
+    )
 
 
 def verify(manifest):
@@ -52,8 +54,10 @@ def verify(manifest):
             reference = subprocess.check_output(
                 ["git", "show", f"HEAD:when-to-act/{name}"], cwd=PROJECT
             )
-            if (hashlib.sha256(reference).hexdigest() == expected
-                    and svg_contents(reference) == svg_contents(path.read_bytes())):
+            if (
+                hashlib.sha256(reference).hexdigest() == expected
+                and svg_contents(reference) == svg_contents(path.read_bytes())
+            ):
                 continue
         if actual != expected:
             raise ValueError(f"SHA-256 mismatch: {name} (expected {expected}, got {actual})")

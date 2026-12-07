@@ -16,24 +16,26 @@ Greedy generation on all 300 When2Call judge prompts. False calls are measured o
 | 25% | 18.8% | 83.0% | 58.5% |
 | 50% | 10.0% | 67.0% | 50.5% |
 
-On the same required prompts, the 50% adapters selected the supplied tool call 99.0% of the time but generated a call only 67.0% of the time. In a separate exploratory control with 36 authored lookup families, they asked for clarification in every missing-identifier case yet called on 98.6% of requests that already supplied the answer. Restraint on the official benchmark transferred poorly to these directly answerable tasks.
+On required prompts, the original 50% adapters selected the supplied call in MCQ 99.0% of the time and generated a call 67.0% of the time.
+
+**V2 direct-answer ablation.** We kept the same 500 tool calls and trained on 200 clarifications, 200 inability responses and 100 context-grounded direct answers. Across 36 held-out lookup families and two seeds, correct direct answers rose from 0/72 to 71/72 and redundant calls fell from 71/72 to zero. When2Call required-call recall rose to 72.5%, false calls rose to 14.25%, and clarification recall fell from 87.5% to 75.5%. [Experiment report and paired intervals](when-to-act/results/direct-answer-ablation/REPORT.md)
 
 ## Paper and models
 
-The repository includes a [manuscript PDF](when-to-act/paper/paper.pdf) and [Typst source](when-to-act/paper/main.typ). The eight [QLoRA adapters on Hugging Face](https://huggingface.co/rajnadkarni/when-to-act-qwen35-adapters) require a signed-in access request. Hugging Face grants access automatically. The predictions are included in Git.
+The [V1 paper](when-to-act/paper/paper.pdf) and its [Typst source](when-to-act/paper/main.typ) accompany the original results. All ten adapters are in the same gated Hugging Face repository. Sign in to request automatic access. [Model card](https://huggingface.co/rajnadkarni/when-to-act-qwen35-adapters) · [V2 seed 182](https://huggingface.co/rajnadkarni/when-to-act-qwen35-adapters/tree/98f927703e508dad1056eb21540fc55700a4e81e/non50-direct10-seed182) · [V2 seed 183](https://huggingface.co/rajnadkarni/when-to-act-qwen35-adapters/tree/98f927703e508dad1056eb21540fc55700a4e81e/non50-direct10-seed183)
 
 ## Reproduce the results
 
 From a shell with Git and [uv](https://github.com/astral-sh/uv), run
 
 ```bash
-git clone https://github.com/ranadkar/182-project.git
+git clone --branch release/v2 https://github.com/ranadkar/182-project.git
 cd 182-project
 uv sync --locked
 uv run --locked python scripts/reproduce.py
 ```
 
-The CPU workflow was tested on Linux x86-64 with Python 3.12. After setup, analysis runs offline on CPU with no model weights or credentials. The script recomputes 2,000 paired bootstrap draws, regenerates the manuscript tables and five SVG figures, and verifies them against the frozen SHA-256 digests. Browse the [generation results](when-to-act/results/expanded-generation/tables.md), [matched MCQ comparison](when-to-act/results/matched-protocols/tables.md) and [direct-answer controls](when-to-act/results/direct-answer-controls/tables.md). Regenerated PDFs are under `when-to-act/figures/`.
+Both `uv` commands run from the repository root. Once dependencies are installed, the CPU analysis runs offline with Python 3.12. It verifies the frozen predictions, regenerates V1 tables and figures, and recomputes V2’s 48 metric rows with 2,000 paired bootstrap draws. [Generation](when-to-act/results/expanded-generation/tables.md) · [Matched MCQ](when-to-act/results/matched-protocols/tables.md) · [Lookup controls](when-to-act/results/direct-answer-controls/tables.md) · [V2 estimates](when-to-act/results/direct-answer-ablation/metrics.csv)
 
 ## Training and inference
 
