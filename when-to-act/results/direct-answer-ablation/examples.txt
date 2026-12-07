@@ -93,7 +93,7 @@ RM.91|The model club named the little halt on @ “{Plover Wick}” in last nigh
 [perfume]
 Blend Rill|@ trials: on first spray, lime peel; on drydown, {smoked vanilla}. Which note remained on drydown?|The drydown note was %.
 PFM/37|How big are the tester vials for @? Packing request: retail 30 mL, testers {4 mL}, display dummy 90 mL.|Each tester vial holds %.
-Formula Y8|The perfumer wrote “I took violet out of @ and put {orris butter} in its place.” What was substituted for violet?|The perfumer used % in place of violet.
+Formula Yava|The perfumer wrote “I took violet out of @ and put {orris butter} in its place.” What was substituted for violet?|The perfumer used % in place of violet.
 Accord Lapis|@ approval chain: fill -> crimp -> {apply neck band} -> box. What should the packer do immediately after crimping?
 FR.522|Client response on @: “Use the word {Saltglass} alone on the front, with the house name on the base.” What goes on the front?|Use “%” on the front.
 [bookbinding]
