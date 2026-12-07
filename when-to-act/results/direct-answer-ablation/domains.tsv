@@ -1,0 +1,21 @@
+domain	tool	parameter	description
+pottery	load_kiln_journal	firing	Read the studio journal for a firing, including glazes, temperatures and handling notes.
+sound	index_audio_session	session	Fetch the engineer's track list, mix settings and delivery notes for an audio session.
+footwear	get_shoe_build	build	Read the materials, dimensions and assembly choices for a shoe build.
+transit	fetch_service_bulletin	bulletin	Retrieve passenger instructions and timetable changes for a service bulletin.
+coffee	open_roast_log	roast	Retrieve roast settings, sensory notes and packing information for a roast.
+typography	fetch_type_spec	spec	Retrieve the type designer's specimen annotations and glyph metrics for a specification.
+laundry	read_laundry_docket	docket	Find sorting, treatment and return instructions for a laundry docket.
+curling	curling_scorebook	match	Retrieve an end-by-end score and match notes from the curling scorebook.
+elevator	find_lift_notice	notice	Get the building manager's published lift access and service notice.
+ceremony	consult_ceremony_script	ceremony	Retrieve the running order, wording and participant assignments for a ceremony.
+canoe	canoe_build_notes	hull	Retrieve the builder's dimensions, trim and fitting notes for a canoe hull.
+braille	get_embossing_profile	profile	Find layout parameters, labels and stock choices for an embossing profile.
+noodles	recipe_desk	dish	Read the kitchen's portioning and service instructions for one dish.
+volleyball	volleyball_match_log	match	Retrieve the rotation, score and officiating notes for a volleyball match.
+rail_model	consult_layout_book	layout	Find track assignments, dimensions and operating instructions for a model railway layout.
+perfume	perfumer_notebook	formula	Find the perfumer's ingredient notes, packaging and labels for a formula.
+bookbinding	bindery_work_order	order	Retrieve binding materials, dimensions and assembly notes for an order.
+planetarium	read_dome_playlist	show	Get the playlist, narration and projection settings for a dome show.
+signage	wayfinding_revision	revision	Retrieve the sign text, orientation and mounting details for a wayfinding revision.
+accordion	read_accordion_setup	instrument	Find the maker's tuning, controls and fittings for an accordion.

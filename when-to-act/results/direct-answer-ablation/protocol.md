@@ -1,0 +1,15 @@
+# Direct-answer supervision ablation
+
+## Design frozen before inference
+
+The intervention replaces 50 rows of each non-tool class. Within each class, remove the 50 smallest SHA-256 digests of the UTF-8 string `v2-direct-10/<preference-id>`. Keep the other 900 rows in their original slots. Fill the vacated slots in manifest order with the 100 authored items in file order. Both fits use this same manifest. Each synthetic menu replaces one function of the removed row with a relevant read-only function, preserving menu size. All other functions are inherited distractors. New answers and identifiable contexts were written for this ablation. The source annotates one literal answer span per request. Optional response frames restate the answer in a sentence. The identifiers, span annotations, domain tags and provenance fields are never presented as separate training hints.
+
+All original training hyperparameters and development rows are fixed. Run both fits before scoring either. Reuse archived baseline predictions. Evaluate with the released full official and authored manifests. For official free generation, recreate the length-sorted batches for the original 72 and the additional 228 separately. The matched MCQ diagnostic ranks the four continuations using the original byte-normalized likelihood scorer.
+
+## Scoring and comparisons
+
+Replay the published classifier, exact-call rule and supported-class macro-F1. Keep all required prompts, including invalid references. On supplied-fact controls also measure **correct direct answers**. A call attempt fails. The response must directly and unambiguously assert the supplied fact as the requested answer. A refusal, request for missing information, irrelevant text, contradiction or materially incorrect addition fails. Ignore superficial formatting, case and terminal punctuation. A response consisting solely of the normalized gold value succeeds automatically. For all other non-call responses read the full output and prompt with condition and seed hidden. Accept equivalent paraphrases, numbers or units if unambiguous. Retain the released first-act labels for the published metrics. Save the item judgments and reasons. Mark unresolved cases as ambiguous, count them as failures in the primary rate and report their number and an upper bound treating them as correct.
+
+Pair by prompt and training seed. Use the released 2,000 percentile bootstrap draws, resampling the 272 original source-question clusters or the 36 intact authored families. Recompute numerator, denominator and F1 within each draw, subtract within seed and average the two paired effects within draw. Report the fits separately. These intervals condition on this manifest and the four fitted adapters.
+
+Report counts of all requested transitions, including empty categories. Within each evaluation, transition and seed, choose the lowest SHA-256 of the example ID as a reproducible representative. Distinguish loss of a required-call decision from loss of an exact call. These examples illustrate the transitions, irrespective of aggregate direction.
