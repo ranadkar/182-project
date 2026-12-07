@@ -1,0 +1,27 @@
+{
+  "identity": {
+    "seed": 183,
+    "run": "non50-direct10-seed183",
+    "protocol": "generate",
+    "manifest_sha256": "757f4a7aeb5fe22e22d7d744c8022923744f34307ead3451c11389fe1454e8c1",
+    "training_manifest_sha256": "eec72baaa62752148982be46e2212355e213f6f1aa799e2a822733f63ecd0664",
+    "direct_sha256": "96f47ff9a1c1ccac61056771484ce07eb2d1884b9555ba505d69e5c9d3139870",
+    "adapter_sha256": "0605efb3f45d720683f239c8d9cf34f08550f733032e92ccc248c5275a16f745",
+    "config_sha256": "f6aba6a022272dec6bcf1120eb5e9b379ad605eb1445852f8eecca95cbc73fa8",
+    "backbone": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "template": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "lock": "974164382ecb27fa87db09e116acdd323c1b45f49022b1f7378271bb81ac049e",
+    "core": {
+      "common.py": "eeda25d674c0f79c881a4c747dc172a51a1913a9a52d9e3375c135407d3f3e6a",
+      "evaluate.py": "b3a8ab5a952fea1a0ce38ca58b97ff7b531e77325ace2d124e67f5e509939cca",
+      "decisions.py": "fb0d4e016b5c2472193e8a70bc566601d7d4f760aa5b7980fde62f35fa282cab",
+      "model.py": "c60555056cef4c47c6e3d455105c0dec5b1f6c31f49cd58567b051a7d8cbed2e"
+    },
+    "evaluation_script": "81003295870ff719805196ed08ad9caa8d08160c433534054e1ffa982b6af337"
+  },
+  "rows": 300,
+  "batch_size_reductions": [],
+  "elapsed_s": 391.9202260530001,
+  "prediction_sha256": "48728076fab199e2333299bbdd88efebfb34db3b336ecf579b81c59de916e9dd",
+  "peak_reserved_mib": 10372.0
+}

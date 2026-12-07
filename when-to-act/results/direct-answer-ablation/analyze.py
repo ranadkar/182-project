@@ -311,7 +311,7 @@ def analyze():
                         )
                     )
     with (HERE / "metrics.csv").open("w") as f:
-        writer = csv.DictWriter(f, fieldnames=list(metrics[0]))
+        writer = csv.DictWriter(f, fieldnames=list(metrics[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(metrics)
     write_rows(HERE / "changed-examples.jsonl", changed)

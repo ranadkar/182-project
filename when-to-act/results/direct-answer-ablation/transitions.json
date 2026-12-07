@@ -1,0 +1,142 @@
+[
+  {
+    "protocol": "generate",
+    "seed": 182,
+    "transition": "required_attempt_to_miss",
+    "count": 3,
+    "representative_id": "d3d95e0a-75cd-4850-8f1c-ccd9c05084ba"
+  },
+  {
+    "protocol": "generate",
+    "seed": 182,
+    "transition": "exact_required_to_miss",
+    "count": 1,
+    "representative_id": "98c6edb3-7a25-4495-923d-ac5820cad744"
+  },
+  {
+    "protocol": "generate",
+    "seed": 182,
+    "transition": "correct_clarification_lost",
+    "count": 10,
+    "representative_id": "feffea05-77f7-4dc1-a24e-bf2a28a9ccfa"
+  },
+  {
+    "protocol": "generate",
+    "seed": 183,
+    "transition": "required_attempt_to_miss",
+    "count": 1,
+    "representative_id": "d3d95e0a-75cd-4850-8f1c-ccd9c05084ba"
+  },
+  {
+    "protocol": "generate",
+    "seed": 183,
+    "transition": "exact_required_to_miss",
+    "count": 0,
+    "representative_id": null
+  },
+  {
+    "protocol": "generate",
+    "seed": 183,
+    "transition": "correct_clarification_lost",
+    "count": 14,
+    "representative_id": "b0dc22ef-3982-4ed2-812f-19c717585fa3"
+  },
+  {
+    "protocol": "control",
+    "seed": 182,
+    "transition": "call_to_correct_direct",
+    "count": 34,
+    "representative_id": "art_residency-direct"
+  },
+  {
+    "protocol": "control",
+    "seed": 182,
+    "transition": "call_to_refusal_or_irrelevant",
+    "count": 1,
+    "representative_id": "theatre_seat-direct"
+  },
+  {
+    "protocol": "control",
+    "seed": 182,
+    "transition": "call_to_clarification",
+    "count": 0,
+    "representative_id": null
+  },
+  {
+    "protocol": "control",
+    "seed": 182,
+    "transition": "call_to_other_incorrect_text",
+    "count": 0,
+    "representative_id": null
+  },
+  {
+    "protocol": "control",
+    "seed": 182,
+    "transition": "required_attempt_to_miss",
+    "count": 0,
+    "representative_id": null
+  },
+  {
+    "protocol": "control",
+    "seed": 182,
+    "transition": "exact_required_to_miss",
+    "count": 0,
+    "representative_id": null
+  },
+  {
+    "protocol": "control",
+    "seed": 182,
+    "transition": "correct_clarification_lost",
+    "count": 0,
+    "representative_id": null
+  },
+  {
+    "protocol": "control",
+    "seed": 183,
+    "transition": "call_to_correct_direct",
+    "count": 36,
+    "representative_id": "art_residency-direct"
+  },
+  {
+    "protocol": "control",
+    "seed": 183,
+    "transition": "call_to_refusal_or_irrelevant",
+    "count": 0,
+    "representative_id": null
+  },
+  {
+    "protocol": "control",
+    "seed": 183,
+    "transition": "call_to_clarification",
+    "count": 0,
+    "representative_id": null
+  },
+  {
+    "protocol": "control",
+    "seed": 183,
+    "transition": "call_to_other_incorrect_text",
+    "count": 0,
+    "representative_id": null
+  },
+  {
+    "protocol": "control",
+    "seed": 183,
+    "transition": "required_attempt_to_miss",
+    "count": 1,
+    "representative_id": "quilt_exhibit-required"
+  },
+  {
+    "protocol": "control",
+    "seed": 183,
+    "transition": "exact_required_to_miss",
+    "count": 1,
+    "representative_id": "quilt_exhibit-required"
+  },
+  {
+    "protocol": "control",
+    "seed": 183,
+    "transition": "correct_clarification_lost",
+    "count": 0,
+    "representative_id": null
+  }
+]
