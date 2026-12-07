@@ -1,0 +1,15 @@
+{
+  "checked_rows": 1000,
+  "train_source_sha256": "bfae6a957e0b70953e0ac9e4583f5516e351e4830f001366cf605966ee4be149",
+  "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "cuda_runtime": "12.8",
+  "driver": "610.88",
+  "original_driver": "610.88",
+  "same_packages": true,
+  "verified_backbone_and_upstream": true,
+  "sample_id": "v2-pottery-01",
+  "suffix_ce": 1.6414715051651,
+  "independent_masked_ce": 1.6414715051651,
+  "supervised_tokens": 12
+}

@@ -301,7 +301,8 @@ def emit(folder, sections):
         lead
         + "\n\n"
         + "\n\n".join("### " + title + "\n\n" + table for title, table in sections)
-        + "\n"
+        + "\n",
+        encoding="utf-8", newline="\n",
     )
 
 

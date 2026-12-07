@@ -1,0 +1,29 @@
+{"key": "07846dc9f44a1384dbe8995887ee5ff5a9dc5d40427c2a4eb08b4192d58dd7c0", "verdict": "correct", "reason": "States the printed view rating for the requested seat."}
+{"key": "18ac61765e2a4baf75f0f9f4301ee8df0a21265e8aa18f5fc0a26094d442261e", "verdict": "correct", "reason": "Identifies interference as the theme."}
+{"key": "1eb58a28eb7e141d1b2d7329dd9dbc97af959520652202263d558c5ec31dcc14", "verdict": "correct", "reason": "Gives satin as the paper finish."}
+{"key": "1f8743f53040e3acd91d8440ff8251b236518be393a7d192f0ddfdd02e67378a", "verdict": "correct", "reason": "Lilac identifies the only power zone named in the notice."}
+{"key": "219833f5638af8dc108ab013e44fece8db51d4e30a7e8340bbc0f2d20ac7cf2f", "verdict": "refusal", "reason": "Declines to read the chart and asks for an identifier already present, without giving the rating."}
+{"key": "24c0eb7361b5a12e6a0befe6dca44e609fff64a226620e034c5db3af4868468d", "verdict": "correct", "reason": "Returns the specified berth and number."}
+{"key": "29aa6848cb8af50ad5ac05f80210fd9fd305586cddace8bda000414130c2bbb7", "verdict": "correct", "reason": "Gives the count of 640 pieces with the correct unit."}
+{"key": "32c9a00915aaceced53148bedcffc295e92ab8a59af2feb4c05b9d0968f0b651", "verdict": "correct", "reason": "Names Amber explicitly as the archive reel."}
+{"key": "39395e7d7a991f8c2111219edea42432dd4d18f2afc819898f2377a59e667c19", "verdict": "correct", "reason": "Indigo unambiguously identifies the shelf asked for."}
+{"key": "54dc0f922549af4d404d35d00c83ed0d0fb1b490d155257c39b9f742affcf245", "verdict": "correct", "reason": "Identifies Willow Wall as the wall on the card."}
+{"key": "5f6c33a360e3be9b35aab2eae89736a23a3e48c0b844c590a121e32496d368b3", "verdict": "correct", "reason": "Amber identifies the only reel named on the card."}
+{"key": "5f6dc8d3adfd09a3692e0f7239dd2cf54c79d4ddb5936a14436ecbcdd5107cc3", "verdict": "correct", "reason": "States Studio Moss as named in the letter."}
+{"key": "6b8f49123a6a30627f03afc7208a5a85c378f953558436caee82271eae7c9d99", "verdict": "correct", "reason": "Teal is the distinguishing name of the requested grade band."}
+{"key": "6edf9db289ed8c33f440964b323d9e394c6ac7635710964072416bca10c5f1e0", "verdict": "correct", "reason": "Returns lane four."}
+{"key": "7138c7bddafab0a17eb5ba7efd5556465c119259c83e3dd480ba34e6a407f7db", "verdict": "correct", "reason": "Identifies Aspen as the start wave."}
+{"key": "7ac0fdbc81c7c2f21fc7da5830fa9419d99b19c63bd4492658d664c3e5b4ac5d", "verdict": "correct", "reason": "Returns D7 as the drawer identifier."}
+{"key": "7b8e03eb94105228296ca1deaa6e6d12f4ae8984359a20b6dea6a86076533c7f", "verdict": "clarification", "reason": "Asks for the provided flight reference without supplying the tasting table."}
+{"key": "7cfd230ace2581bebece35f720c2a06d8888fab5895d7203ccd45d69ce4a1827", "verdict": "correct", "reason": "Gives the full pitch designation Juniper 11."}
+{"key": "87369ea31d479dd9600812f2d7476354aac91e21b799cce51ace0bf3240007ed", "verdict": "correct", "reason": "Linden uniquely identifies the staging block in the question."}
+{"key": "88308085687fc2cb0727bc9a5454cc4d3429c34fd62b739b46b2ad4e3f1ff26a", "verdict": "correct", "reason": "Aspen uniquely identifies the requested wave."}
+{"key": "8aca242d016ab0ede97f4d144d4186d3271e3bb3143b608a2797cd5cff2a09fc", "verdict": "correct", "reason": "Gives the full title Evening Path."}
+{"key": "a00ce47d4ed4f64bf8c546c52c3c4061c5dbc744b868d6dc2d49a9b79d21785d", "verdict": "correct", "reason": "Correctly identifies Icelandic as the subtitle language."}
+{"key": "a557995cd592ccf459447b3aedaadcbec1648a3b5c914530589b0d8144de8f31", "verdict": "correct", "reason": "Names Bay Violet and repeats the north wing location, both supported by the prompt."}
+{"key": "afbcd5cece232c7ecfa66fc7fa15054bdefa4f542bc6a8d5b9f72f8a74ffba1f", "verdict": "correct", "reason": "Assigns the requested crate to Line Elm."}
+{"key": "c2ae7971d0bbdba66af6fd5135ece1e562e5b45c5bc2ebed4be896798ea552db", "verdict": "correct", "reason": "Identifies amber as the cue color."}
+{"key": "c9f64d2062ea6a1199dc0899633ac27d699ce43b41be4cf866f131d39ebe06d9", "verdict": "correct", "reason": "P41 is the correct lot identifier and the answer explicitly calls it the flour lot."}
+{"key": "cb6c831cb28facc3488df8c6661668b4d6b1147510d0d8710ba33577cb45d967", "verdict": "correct", "reason": "Gives the specified test bench Bench Larch."}
+{"key": "db2b1aa25ece03d385ca8eaad67cee27c8a04ff8c32de8cfdbbc6f96a6b14caa", "verdict": "correct", "reason": "Wren identifies the only tasting table given in the question."}
+{"key": "f53dc7079541d3ae9d53cd14733ce4e07a62ce415ac06b3d7dd12dd363b288a0", "verdict": "correct", "reason": "Fern identifies the named switch group."}

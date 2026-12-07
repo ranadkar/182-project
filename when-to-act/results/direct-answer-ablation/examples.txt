@@ -1,0 +1,122 @@
+# domain sections follow domains.tsv. Columns separated by |: tool key, user text, optional reply framing.
+# @ inserts the tool key. The single pair of braces marks the verbatim answer span.
+[pottery]
+Firing 19C|Kiln log, @\n08:15 lid shut\n12:40 peak reached ({1186 °C})\n14:10 cooling began\nWhat peak temperature did we reach?|The peak was %.
+Petrel bisque|I'm writing up the @ firing. Bea loaded the cups on {triangular stilts} and the bowls on a flat shelf. What supported the cups?|The cups rested on %.
+KJ/441|From these notes, which glaze went on the *inside* of the jug? @ — exterior / salt white — interior / {fig gloss}.|The interior glaze was %.
+Cone run R6|My studio partner wrote, “For @, I left the spyhole open until {the first cone bent}, then plugged it.” When did she plug it?|She plugged it when %.
+DK.73|I'm sorting test tiles. The @ envelope has three lines: top = runny, middle = pinholes, bottom = {even surface}. Give me the observation for the bottom tile.|The bottom tile had an %.
+[sound]
+Mix Delta|@ delivery email — send the podcast master as {48 kHz WAV}, the preview as an MP3. Which format goes to the publisher for the master?
+AU/174|Could you fill in the fader note for the voices?\n@ level recall\nvoices   {−4 dB}\nroom     −12 dB\nmusic    −9 dB
+Sprig dub|Assistant engineer: “I took the footstep track out of @ because of {chair squeaks} under the last line.” Why were the footsteps removed?|The track picked up % under the last line.
+MX.68|@ track list\nL = cello close\nR = {bridge microphone}\nThe editor wants the name I gave the R channel.
+Session Umber|Headphones or monitors for the final check? The engineer's handoff says: “On @ I edited on headphones, but signed off on {nearfield monitors}.”|The final check used %.
+[footwear]
+Shoe 94Q|For @ my fitting notes read: heel 18 mm, forefoot {11 mm}. Please give the forefoot thickness including units.|The forefoot measures %.
+Last Junco|I'm ordering supplies for @. Our shoemaker put hemp in the laces and {waxed linen} in the welt stitching. Which thread should I order for the welt?|Use % for the welt.
+WBK/67|@ routing slip\nupper -> skiving\nsole -> {edge sanding}\nWhere is the sole going next?
+Mule prototype S|On the @ mock-up, the strap goes through the {inner slot} first and returns through the outer slot. Tell the apprentice where to start.|Start with the %.
+BT.358|Extract from our work chat: “Was @ the pair with the square toe?” “No, yours had a {split toe}. The square pair was the sample.” What toe shape was mine?|Yours had a %.
+[transit]
+Notice S44|Drivers received this for @: after 21:30 use {Millpond Loop} for the turnaround. The daytime turnaround is Slate Steps. Where should the late bus turn?|The late bus should turn at %.
+BX/118|Which stop is omitted? @: Fernbridge → [pass {Malt Yard} without stopping] → Otter Close.
+Bulletin Oriole|@ update for passengers with folding bikes. Before noon use the front doors. From noon onward use the {middle doors}. Where do I board at 13:15?|Board through the %.
+Detour Q8|The alert for @ reads “Detour starts 06:10. Regular route resumes {08:55}.” I only need the end time.
+TT.54|Please tell riders what replaces the tram in this notice: “During @, a {blue minibus} will run between the two termini.”|The replacement is a %.
+[coffee]
+Roast Nacre|Tasting discussion for @: dry grounds smelled of plum; after adding water the first aroma was {toasted coconut}. What should I write under wet aroma?|The wet aroma was %.
+RL/229|My log from @ shows charge 182 °C, drop {204 °C}. What's the drop temperature?|It was %.
+Drum run 7F|How long did development last in @? Operator's timing: drying 4:10, browning 3:05, development {1 minute 42 seconds}.|Development lasted %.
+Batch Mica|The sticker instructions for @ say “decaf bags: silver clip, regular bags: {copper clip}.” Which clip goes on regular bags?|Use the % for regular bags.
+Bean test C12|Transcript: “Why did we repeat @?” “Because the {cooling fan stalled} during the first run.” What was the reason for the repeat?|The % during the first run.
+[typography]
+Font trial K9|@ metrics in design units\ncap height 710\nx-height {456}\ndescender -194\nI'm filling the x-height box. What number belongs there?
+Glyph set Aster|The proofreader of @ wrote “Keep the single-storey a, replace the g with a {double-storey g}.” Which g did she request?|She requested a %.
+TX/392|We compared two captions in @. The smaller caption uses {optical size 9}, the larger uses optical size 14. Which setting accompanies the smaller caption?|The smaller caption uses %.
+Face Mere|In @ the designer calls the terminal on lowercase r a “{hooked beak}”. What wording should the glossary use for that terminal?
+KS.86|@ kerning pairs: To -62 / Wa {−38} / Yo -71. Copy the signed value for Wa.
+[laundry]
+LD/603|Could you tell the runner where to leave the clean aprons? @ assigns aprons to {the pantry hatch}; table linen goes to reception.|Leave the clean aprons at %.
+Load 28V|Care note from @: air dry the sashes but {tumble on low} for the bibs. What's the instruction for bibs?|For the bibs, %.
+Docket Sandpiper|@ tally at intake\nstriped towels 34\nplain towels {57}\nHow many plain ones came in?
+Wash lot R14|Mina's message for @: “The fragrance-free sacks have a {knotted cord}. The regular ones have ribbon.” How will I recognize the fragrance-free sacks?|Look for the sacks with a %.
+LK.202|Ordering replacement bags for @. The sheet says each pillowcase bag holds ten, each blanket bag holds {three blankets}. What's the capacity of a blanket bag?|Each blanket bag holds %.
+[curling]
+Match Tern|@ radio commentary: “It's level after six. In the seventh, {Granite South} steals one.” Which side stole in the seventh?
+Ice 8B|@ scorers' note lists the hammer for end one as West Fork and for end two as {Ripple Club}. Who had it in the second end?|% had the hammer in the second end.
+CU/61|Our skip's debrief for @ says “We swapped to the spare broom because the {pad came loose}.” Why was the broom changed?|The %.
+Final Mallow|@ score tape (home–away): end 3, 2–2; end 4, {4–2}; end 5, 4–3. Read out the score after end four.|The score was %.
+CG.712|The match report for @ calls the skip's last delivery a {peel}, after two earlier draws. What shot was the final delivery?|The skip finished with a %.
+[elevator]
+Lift notice H31|@\nStaff: use service car in the morning.\nVisitors: follow the signs to {lift Cobalt}.\nWhich lift am I being sent to as a visitor?|Follow the signs to %.
+Notice Rye|The superintendent wrote for @: “Hold the east car at the lobby until {16:25}. Then resume normal service.” When does that hold end?
+LF/908|@ building announcement: deliveries use the side entrance because of {threshold repairs} in the lift lobby. Why the temporary entrance?|The entrance changed because of % in the lift lobby.
+Car note P5|In the memo for @, level 0 is reception, level 2 is payroll, and level 5 is {costume storage}. What's on level 5?|Level 5 is %.
+EL.404|Which direction is the temporary lift entrance from the reception desk? Text of @: “Walk {toward the courtyard} from reception; use the second glass door.”|Walk % from reception.
+[ceremony]
+Oath day K|“We'll welcome guests, observe {a minute of quiet}, then read the names.” That's the approved order for @. What happens immediately before the names?|The guests observe %.
+CRY/310|The script for @ parts out the readings: welcome to Nila, closing thanks to {Ivo Pell}. Who has the closing thanks?|% gives the closing thanks.
+Ceremony Kestrel|Emcee notes for @ give the spoken response as “{We carry it forward}”. What do the guests say together?
+Gathering D8|I'm setting out the objects for @. The script puts a candle at the center and a {bronze bowl} on the left. Which object goes on the left?|Put the % on the left.
+Vow set 64|@ rehearsal timings: procession 5 minutes / vows {8 minutes} / exit 3 minutes. What's the allocation for the vows?
+[canoe]
+Hull Kittiwake|Our sketch for @ gives the forward thwart as ash and the aft one as {spruce}. What wood is specified aft?|The aft thwart is %.
+CN/517|What's the spacing on the middle pair of cleats? Builder's tape for @: bow 19 cm, middle {27 cm}, stern 22 cm.|The middle cleats are % apart.
+Boat run F3|@ workshop message: “I moved the painter ring to the {port bow} so it clears the rack.” Which part of the hull got the ring?|The ring was moved to the %.
+Hull Nettle|@ finish sequence: oil first, then {hard wax}, then buff. Which finish is applied just before buffing?|Apply % just before buffing.
+HN.653|For @ the maker numbered the molds outward from the center. Her note says the widest mold was {number zero}. Which number did she give it?
+[braille]
+Profile Cedarwax|@ pilot: 31 cells across on the cover; {28 cells} across on the interior sheets. What's the interior line width?|The interior lines are % wide.
+EB/731|The embossing team uses a crescent tab for volume one of @ and a {notched tab} for volume two. What identifies the second volume?|A % identifies volume two.
+Emboss trial M4|@ setup sheet\nfront matter: interpoint\nappendix: {single-sided}\nTell me the appendix setting.
+Run Halite|In @, the proofreader says to leave {two blank lines} after each section title. What spacing goes after the title?|Leave % after the title.
+BR.255|I need the stock for the divider sheets in @. The order says body: ivory bond; dividers: {pearl cardstock}. Which stock should I pull?|Pull % for the dividers.
+[noodles]
+Dish Sorrel|Pass note for @: use the wide bowl for eat-in portions and a {vented carton} for takeaway. How do we pack a takeaway portion?|Use a % for takeaway.
+ND/841|Prep quantities for @ per bowl\nnoodles 145 g\nscallions 7 g\nsesame paste {18 g}\nGive the portion of sesame paste.
+Lunch special V|Our cook says “Finish @ with {crispy shallots} after it leaves the pan; the chives go in earlier.” What's the finishing garnish?|Finish with %.
+Bowl 52R|The kitchen rota for @ has broth made at the hot counter and noodles drained at the {sink beside the steamer}. Where do they drain the noodles?|They drain the noodles at the %.
+NK.806|For @ the tasting panel kept the buckwheat base because of its “{nutty aftertaste}”. Which quality convinced the panel?
+[volleyball]
+Set log Finch|@ lineup revision: Elra serves first; {Pia Vale} moves into libero. Who takes the libero position?|% takes the libero position.
+VB/313|@ match book: first timeout 11–9, second timeout {19–17}. Give the score at the second timeout.
+Court K2|The referee's note says the delay in @ came from {a loose antenna}, which was replaced before service. Why was play delayed?|Play was delayed by %.
+Cup match Lumen|In the coach's recap for @ the team aimed short serves at zone two and deep serves at {zone five}. Which zone was the deep target?|The deep serves targeted %.
+VM.78|@ substitution slip\nplayer out 14\nplayer in {21}\nWhich jersey number entered?
+[rail_model]
+Layout Plume|@ switching brief says “Stage the coal wagons on {Cinder Spur} and the vans on Clay Spur.” Where do the coal wagons wait?|Stage the coal wagons on %.
+MR/482|The sketched radius on @ is 38 cm at the tunnel and {46 cm} at the depot. What's the depot curve radius?|The depot curve has a radius of %.
+Loop X9|Signal notes on @ describe the distant signal as a disc and the home signal as a {forked arm}. What shape is the home signal?|The home signal has a %.
+Yard plan J|Before starting the freight on @, the operator's sequence is “raise gate / {clear token} / ring bell.” What comes right after raising the gate?
+RM.91|The model club named the little halt on @ “{Plover Wick}” in last night's minutes. What's the name we agreed on?|The club named it %.
+[perfume]
+Blend Rill|@ trials: on first spray, lime peel; on drydown, {smoked vanilla}. Which note remained on drydown?|The drydown note was %.
+PFM/37|How big are the tester vials for @? Packing request: retail 30 mL, testers {4 mL}, display dummy 90 mL.|Each tester vial holds %.
+Formula Yava|The perfumer wrote “I took violet out of @ and put {orris butter} in its place.” What was substituted for violet?|The perfumer used % in place of violet.
+Accord Lapis|@ approval chain: fill -> crimp -> {apply neck band} -> box. What should the packer do immediately after crimping?
+FR.522|Client response on @: “Use the word {Saltglass} alone on the front, with the house name on the base.” What goes on the front?|Use “%” on the front.
+[bookbinding]
+Bind 95L|Materials chosen for @: boards wrapped in russet cloth, endpapers in {cloud marbling}. What treatment was chosen for the endpapers?|The endpapers use %.
+BD/376|@ cutting list\nfront board 162 mm\nspine strip {24 mm}\nback board 162 mm\nPlease pass me the spine strip width.
+Order Sedge|The binder's voice note: “On @ I set the ribbon into the {upper headband} before casing in.” Where was the ribbon attached?|It was attached to the %.
+Folio R2|Which stitch holds the sections together? @ specifies a decorative chain on the cover and {kettle stitch} between sections.|The sections are joined with %.
+BK.805|We asked why @ needs a slipcase. The signed order gives just one reason: “{protect the raised tooling}.” What purpose did the customer give?
+[planetarium]
+Dome show Ibis|In @ the audience hears wind first, then {ice chimes}, then the narrator. What sound separates the wind from the narration?|You hear % between the wind and the narration.
+DS/742|@ control notes: stars at 65% for the opening and {32%} during the voiceover. What brightness accompanies the voiceover?|Set the stars to % during the voiceover.
+Orbit program K|The playlist export for @ reads: segment 1 Near Shore / segment 2 {Dust Nursery} / segment 3 Big Drift. What's segment 2 called?
+Matinee P6|@ front-of-house memo: the school group hears the {short narration}; evening visitors hear the extended version. Which version is for the school group?|The school group hears the %.
+DP.989|“Pause @ at {09:46} for the presenter to point out the pole.” What timestamp is the pause in that instruction?
+[signage]
+Revision Eelgrass|@ proof: arrow over the lockers points right; arrow over the fountains points {diagonally left}. Which way should the fountain arrow point?|Point it %.
+SG/562|I need the exact door wording for @. The approved pair is public entrance = “Welcome in”, staff entrance = “{Crew access}”. What goes on the staff door?
+Sign revision G3|Installer email: “On @ set the tactile strip {115 cm} above the landing.” What height do I mark from the landing?|Mark % above the landing.
+Revision Snowcap|@ copy desk: replace “Upper Hall” with “{North Mezzanine}” on the directory. What name goes into the revised directory?
+SN.717|Our contrast test on @ accepted charcoal letters on a {pale melon} background. What background did the test accept?|The accepted background was %.
+[accordion]
+Instrument Loon|@ workshop notes call the bass grille perforated steel and the treble grille {brushed brass}. What was used for the treble grille?|The treble grille was %.
+ACN/509|@ switch guide: button I musette / button II {bassoon} / button III piccolo. What register does the second button engage?
+Reedbox U7|The tuner sent this for @: “I set the reference pitch to {442 Hz}; the previous setup was 440 Hz.” What's the new reference pitch?|The new reference pitch is %.
+Squeezebox Vela|The maker labels the two straps on @ “shoulder” and “{bellows keeper}”. What name should I use for the strap other than the shoulder strap?
+AN.46|@ service note: complaint = sticking keys; finding = {felt rubbing the lever}; remedy = trim felt. What was causing the keys to stick?|The keys stuck because of %.

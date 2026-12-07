@@ -2,16 +2,37 @@
 
 import argparse
 import csv
+import json
 
 import numpy as np
 
 from .analyze import interval, ratio, summarize
-from .common import CFG, LABELS, read_rows, write_json, write_rows
+from .common import CFG, LABELS
 from .followup import CTRL, DESIGN, EXP, MATCH, MODELS, read, sha
 
 SHARES = [0, 10, 25, 50]
 CALL = "tool_call"
 MAIN = ["false_call_rate", "required_call_recall", "exact_required_recall"]
+
+
+# The training/evaluation freeze includes common.py. Keep the portable offline
+# readers and writers here so historical checkpoint replay keeps its source hash.
+def read_rows(path):
+    with path.open(encoding="utf-8") as stream:
+        return [json.loads(line) for line in stream if line.strip()]
+
+
+def write_rows(path, rows):
+    with path.open("w", encoding="utf-8", newline="\n") as stream:
+        for row in rows:
+            stream.write(json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n")
+
+
+def write_json(path, data):
+    path.write_text(
+        json.dumps(data, indent=2, ensure_ascii=False, allow_nan=False) + "\n",
+        encoding="utf-8", newline="\n",
+    )
 
 
 def load_predictions(folder, manifest):
@@ -125,7 +146,7 @@ def add_means_contrasts(runs, draws, contrasts=True):
 
 
 def write_csv(path, records):
-    with path.open("w") as f:
+    with path.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(records[0]))
         w.writeheader()
         w.writerows(records)

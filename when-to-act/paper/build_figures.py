@@ -32,11 +32,11 @@ def is_call(record):
 
 
 def load(path):
-    return json.loads(path.read_text())
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def rows(path):
-    return [json.loads(line) for line in path.read_text().splitlines()]
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
 
 
 def pct(x):
@@ -58,7 +58,8 @@ def estimate(summary, share, metric):
 
 
 def save(fig, stem):
-    fig.savefig(FIG / f"{stem}.svg", metadata={"Date": None})
+    with (FIG / f"{stem}.svg").open("w", encoding="utf-8", newline="\n") as stream:
+        fig.savefig(stream, format="svg", metadata={"Date": None})
     plt.close(fig)
 
 
@@ -401,7 +402,7 @@ def tables(gen, mcq, direct):
             ]
         )
     (HERE / "tables.json").write_text(
-        json.dumps(out, indent=2, ensure_ascii=False) + "\n"
+        json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
     )
 
 

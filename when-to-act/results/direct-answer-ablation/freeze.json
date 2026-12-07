@@ -1,0 +1,95 @@
+{
+  "composition": {
+    "tool_call": 500,
+    "direct": 100,
+    "request_for_info": 200,
+    "cannot_answer": 200
+  },
+  "reused_slots": 900,
+  "matching_tool_slots": 500,
+  "original_assistant_tokens": {
+    "cannot_answer": 7465,
+    "direct": 0,
+    "request_for_info": 6219,
+    "tool_call": 21974
+  },
+  "new_assistant_tokens": {
+    "cannot_answer": 5986,
+    "direct": 808,
+    "request_for_info": 4995,
+    "tool_call": 21974
+  },
+  "original_total_tokens": 596504,
+  "new_total_tokens": 588859,
+  "max_new_sequence": 1022,
+  "menu_sizes_by_slot_identical": true,
+  "direct_domains": 20,
+  "flagged_items": [],
+  "heldout_families": 36,
+  "banned_phrases_checked": 122,
+  "overlap": {
+    "synthetic": {
+      "compared_to": 100,
+      "maximum_ratio_and_pair": [
+        54.400000000000006,
+        "v2-curling-02",
+        "v2-braille-02"
+      ],
+      "hits_at_90": 0
+    },
+    "authored_controls": {
+      "compared_to": 108,
+      "maximum_ratio_and_pair": [
+        50.92250922509225,
+        "v2-noodles-04",
+        "weaving_sample-direct"
+      ],
+      "hits_at_90": 0
+    },
+    "when2call_test_llm_judge": {
+      "compared_to": 400,
+      "maximum_ratio_and_pair": [
+        55.73770491803278,
+        "v2-laundry-01",
+        "110/question"
+      ],
+      "hits_at_90": 0
+    },
+    "when2call_test_mcq": {
+      "compared_to": 4714,
+      "maximum_ratio_and_pair": [
+        56.41025641025641,
+        "v2-sound-02",
+        "679/question"
+      ],
+      "hits_at_90": 0
+    },
+    "when2call_train_pref": {
+      "compared_to": 9000,
+      "maximum_ratio_and_pair": [
+        56.470588235294116,
+        "v2-curling-04",
+        "1712/messages"
+      ],
+      "hits_at_90": 0
+    },
+    "when2call_train_sft": {
+      "compared_to": 15000,
+      "maximum_ratio_and_pair": [
+        57.89473684210527,
+        "v2-sound-02",
+        "12203/messages"
+      ],
+      "hits_at_90": 0
+    }
+  },
+  "original_manifest": "fbcfdabced2fb0b5269d409329e37569f93f04296001320fb1af47a66302fd2d",
+  "files": {
+    "train-50.jsonl": "eec72baaa62752148982be46e2212355e213f6f1aa799e2a822733f63ecd0664",
+    "direct.jsonl": "96f47ff9a1c1ccac61056771484ce07eb2d1884b9555ba505d69e5c9d3139870",
+    "examples.txt": "185c422ab3264c8b08d09df4ac792ab465c44fbad10f2fbd4aaac38ba84aae6e",
+    "domains.tsv": "033282ee2665d4b75d479387b1db5cb7bf3b9c111e8338395530f090f222b55e",
+    "build.py": "07ebb591a52223e094cc81ccc7f083a1346f1c5d5bb01020721c0379c00177b6",
+    "protocol.md": "a96297a2033d121f420240fecaeb6756136b2d9699e05c0b047bfd5a0c911b88"
+  }
+}
