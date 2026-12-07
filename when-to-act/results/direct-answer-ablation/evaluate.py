@@ -17,7 +17,7 @@ from wta.followup import CORE, CTRL, DESIGN, EXP, digest, fingerprints
 from wta.model import load_model, metadata_for
 
 
-def batches(rows, protocol):
+def cohorts(rows, protocol):
     groups = [rows]
     if protocol == "generate":
         by_id = {r["id"]: r for r in rows}
@@ -25,22 +25,8 @@ def batches(rows, protocol):
         groups = [first, [r for r in rows if not r["original72"]]]
         assert len(first) == 72 and all(r["original72"] for r in first)
         assert len(groups[1]) == 228
-    size = 1 if protocol == "mcq" else CFG["eval_batch_size"]
     for group in groups:
-        ordered = sorted(group, key=lambda r: len(render(r["question"], r["tools"])))
-        for i in range(0, len(ordered), size):
-            yield ordered[i : i + size]
-
-
-def infer(model, pack, protocol):
-    try:
-        return [mcq(model, pack[0])] if protocol == "mcq" else generate(model, pack)
-    except torch.OutOfMemoryError:
-        if len(pack) == 1:
-            raise
-    torch.cuda.empty_cache()
-    mid = len(pack) // 2
-    return infer(model, pack[:mid], protocol) + infer(model, pack[mid:], protocol)
+        yield sorted(group, key=lambda r: len(render(r["question"], r["tools"])))
 
 
 def run(seed):
@@ -103,18 +89,39 @@ def run(seed):
             write_json(marker, identity)
         done = {p["id"]: p for p in read_rows(part)} if part.exists() else {}
         start = time.monotonic()
+        reductions = []
         with part.open("a") as f:
-            for pack in batches(rows, protocol):
-                if all(r["id"] in done for r in pack):
-                    continue
-                # Replay the entire batch on restart to preserve its original padding.
-                for p in infer(model, pack, protocol):
-                    if p["id"] not in done:
-                        f.write(json.dumps(p, ensure_ascii=False) + "\n")
-                    done[p["id"]] = p
-                f.flush()
-                if len(done) % 48 == 0:
-                    print(run_name, protocol, len(done), flush=True)
+            for group in cohorts(rows, protocol):
+                offset = 0
+                size = 1 if protocol == "mcq" else CFG["eval_batch_size"]
+                while offset < len(group):
+                    pack = group[offset : offset + size]
+                    if all(r["id"] in done for r in pack):
+                        offset += len(pack)
+                        continue
+                    try:
+                        preds = (
+                            [mcq(model, pack[0])]
+                            if protocol == "mcq"
+                            else generate(model, pack)
+                        )
+                    except torch.OutOfMemoryError:
+                        if size == 1:
+                            raise
+                        size //= 2
+                        reductions.append(
+                            {"first_id": pack[0]["id"], "new_batch_size": size}
+                        )
+                        torch.cuda.empty_cache()
+                        continue
+                    for pred in preds:
+                        if pred["id"] not in done:
+                            f.write(json.dumps(pred, ensure_ascii=False) + "\n")
+                        done[pred["id"]] = pred
+                    f.flush()
+                    offset += len(pack)
+                    if len(done) % 48 == 0:
+                        print(run_name, protocol, len(done), flush=True)
         assert len(done) == len(rows)
         tmp = output.with_suffix(".complete.tmp")
         write_rows(tmp, [done[r["id"]] for r in rows])
@@ -123,6 +130,7 @@ def run(seed):
             dict(
                 identity=identity,
                 rows=len(rows),
+                batch_size_reductions=reductions,
                 elapsed_s=time.monotonic() - start,
                 prediction_sha256=sha(tmp),
                 peak_reserved_mib=torch.cuda.max_memory_reserved() / 2**20,
