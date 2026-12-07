@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from .analyze import interval
-from .common import LABELS, read_rows, write_json
+from .common import LABELS
 from .decisions import judge
 from .followup import CTRL
 from .followup_controls import MANIFEST
@@ -19,7 +19,9 @@ from .followup_stats import (
     add_means_contrasts,
     load_predictions,
     names,
+    read_rows,
     save_metrics,
+    write_json,
     write_csv,
 )
 from .followup_tables import ci, count, group_metrics, label, markdown
@@ -268,7 +270,7 @@ def tables(s, confusions, joint):
             ],
         ),
     ]
-    (CTRL / "tables.md").write_text("\n\n".join(blocks) + "\n")
+    (CTRL / "tables.md").write_text("\n\n".join(blocks) + "\n", encoding="utf-8", newline="\n")
 
 
 def figure(s):

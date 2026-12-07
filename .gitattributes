@@ -1,1 +1,14 @@
 *.pdf binary
+
+# Frozen inputs and generated text use LF. Preserve the published bytes of CSVs
+# (V1 uses CRLF, the direct-answer ablation uses LF).
+*.jsonl text eol=lf
+*.json text eol=lf
+*.tsv text eol=lf
+*.sha256 text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.py text eol=lf
+*.svg text eol=lf
+uv.lock text eol=lf
+*.csv -text

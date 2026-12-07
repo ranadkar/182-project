@@ -9,13 +9,14 @@ from collections import Counter
 
 import numpy as np
 
-from build import HERE, read, verify_freeze
+from build import HERE, verify_freeze
 from wta.analyze import interval, summarize
-from wta.common import CFG, DATA, read_rows, write_json, write_rows
+from wta.common import CFG, DATA
 from wta.decisions import judge
 from wta.fetch import sha
-from wta.followup import CTRL, EXP, MATCH
-from wta.followup_stats import Bootstrap
+from wta.followup import CTRL, EXP, MATCH, read
+from wta.followup_stats import Bootstrap, read_rows, write_json, write_rows
+from wta.followup_tables import markdown
 
 SEEDS = CFG["seeds"]
 SOURCES = {"generate": EXP, "control": CTRL, "mcq": MATCH}
@@ -200,6 +201,26 @@ def transitions(protocol, rows, old, new, seed, judgments):
     return records
 
 
+def paper_table(metrics):
+    means = {(r["protocol"], r["metric"]): r for r in metrics if r["seed"] == "mean"}
+    columns = [
+        ("control", "direct_call_rate", "Supplied-fact calls"),
+        ("control", "correct_direct_answer", "Correct supplied-fact answers"),
+        ("generate", "false_call_rate", "When2Call false calls"),
+        ("generate", "required_call_recall", "When2Call required-call recall"),
+        ("generate", "recall_request_for_info", "When2Call clarification recall"),
+    ]
+    rows = []
+    for key, label in [("original", "Published 50%"), ("new", "With 100 direct answers")]:
+        row = [label]
+        for protocol, metric, _ in columns:
+            value = round(means[protocol, metric][key], 2)
+            digits = 2 if metric == "false_call_rate" and value != round(value, 1) else 1
+            row.append(f"{value:.{digits}f}%")
+        rows.append(row)
+    return markdown(["Training mixture", *[title for _, _, title in columns]], rows)
+
+
 def analyze():
     verify_freeze()
     ctrl_rows, ctrl_preds = load("control")
@@ -310,7 +331,7 @@ def analyze():
                             representative_id=rep["id"] if rep else None,
                         )
                     )
-    with (HERE / "metrics.csv").open("w") as f:
+    with (HERE / "metrics.csv").open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(metrics[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(metrics)
@@ -332,6 +353,10 @@ def analyze():
                     )
                 )
     write_rows(HERE / "direct-scores.jsonl", direct_scores)
+    table = paper_table(metrics)
+    if table not in (HERE / "REPORT.md").read_text(encoding="utf-8"):
+        raise ValueError("Recomputed comparison differs from the ablation report")
+    print(table)
     print(len(metrics), "metric rows;", Counter(r["verdict"] for r in direct_scores))
 
 

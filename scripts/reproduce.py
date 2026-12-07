@@ -1,16 +1,43 @@
 """Regenerate the CS 182 evaluation results from the frozen prediction files."""
 
+import base64
 import hashlib
+import io
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
+
+from PIL import Image
 
 PROJECT = Path(__file__).resolve().parents[1] / "when-to-act"
 
 
+def svg_contents(data):
+    """Compare the drawing, including pixels, across Matplotlib's native backends."""
+    root = ET.fromstring(data)
+    href = "{http://www.w3.org/1999/xlink}href"
+    for node in root.iter():
+        if node.tag == "{http://www.w3.org/2000/svg}path":
+            node.set("d", re.sub(r"(?<!\S)-0(?=\s|$)", "0", node.attrib["d"]))
+        elif node.tag == "{http://www.w3.org/2000/svg}image":
+            prefix, payload = node.attrib[href].split(",", 1)
+            if prefix != "data:image/png;base64":
+                raise ValueError("Expected embedded PNG in manuscript SVG")
+            with Image.open(io.BytesIO(base64.b64decode(payload))) as im:
+                pixels = hashlib.sha256(im.convert("RGBA").tobytes()).hexdigest()
+                node.set(href, f"{im.width}x{im.height}/{pixels}")
+    # Content-derived marker and image IDs change with their serialization.
+    ids = {}
+    return re.sub(r"\b(?:m|image)[0-9a-f]{10}\b",
+                  lambda m: ids.setdefault(m[0], f"asset{len(ids)}"),
+                  ET.tostring(root, encoding="unicode"))
+
+
 def verify(manifest):
-    for line in (PROJECT / manifest).read_text().splitlines():
+    for line in (PROJECT / manifest).read_text(encoding="utf-8").splitlines():
         expected, name = line.split(maxsplit=1)
         path = PROJECT / name
         # PDF rendering can depend on the platform's font libraries.
@@ -20,11 +47,21 @@ def verify(manifest):
             continue
         with path.open("rb") as stream:
             actual = hashlib.file_digest(stream, "sha256").hexdigest()
+        if actual != expected and path.suffix == ".svg":
+            # Use a checksum-verified reference even when regenerating a deleted figure.
+            reference = subprocess.check_output(
+                ["git", "show", f"HEAD:when-to-act/{name}"], cwd=PROJECT
+            )
+            if (hashlib.sha256(reference).hexdigest() == expected
+                    and svg_contents(reference) == svg_contents(path.read_bytes())):
+                continue
         if actual != expected:
             raise ValueError(f"SHA-256 mismatch: {name} (expected {expected}, got {actual})")
 
 
 def main():
+    if os.name == "nt" and not sys.stdout.isatty():
+        sys.stdout.reconfigure(encoding="utf-8")
     env = dict(
         os.environ,
         PYTHONPATH=str(PROJECT / "src"),
@@ -47,10 +84,15 @@ def main():
     run("paper/build_figures.py")
     verify("data/followup/outputs.sha256")
 
+    print("Rebuilding the direct-answer ablation from both fitted seeds...", flush=True)
+    ablation = "results/direct-answer-ablation"
+    run(f"{ablation}/analyze.py", "analyze")
+    verify(f"{ablation}/reproduction.sha256")
+
     tables = PROJECT / "results/expanded-generation/tables.md"
-    print(tables.read_text().partition("### Per-model counts")[0].strip())
-    print("\nAll frozen numerical summaries, intervals, manuscript tables and SVG figures match.")
-    print("Tables: when-to-act/results/   Manuscript figures: when-to-act/paper/figures/")
+    print(tables.read_text(encoding="utf-8").partition("### Per-model counts")[0].strip())
+    print("\nV1 and V2 numerical results, paired intervals and manuscript figures verified.")
+    print("Ablation table: when-to-act/results/direct-answer-ablation/metrics.csv")
 
 
 if __name__ == "__main__":
