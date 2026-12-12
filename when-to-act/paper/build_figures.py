@@ -390,11 +390,13 @@ def tables(gen, mcq, direct):
     def signed(v):
         return ("−" if v < 0 else "+" if v > 0 else "") + pct(abs(v))
 
-    for comp in [f"{p} minus baseline" for p in SHARES] + ["50 minus 25"]:
-        effects = gen["paired_differences"][comp]
+    contrasts = [(p, "baseline") for p in SHARES] + [(10, 0), (50, 0), (50, 25)]
+    for share, reference in contrasts:
+        effects = gen["paired_differences"][f"{share} minus {reference}"]
+        label = "base" if reference == "baseline" else f"{reference}%"
         out["contrasts"].append(
             [
-                comp.replace("minus baseline", "− base").replace("minus 25", "− 25"),
+                f"{share}% − {label}",
                 *[
                     f"{signed(effects[k]['difference'])} [{signed(effects[k]['ci95'][0])}, {signed(effects[k]['ci95'][1])}]"
                     for k in METRICS

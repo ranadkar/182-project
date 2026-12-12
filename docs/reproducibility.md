@@ -2,7 +2,7 @@
 
 ## Frozen predictions
 
-The [CPU workflow](../README.md#reproduce-the-results) rebuilds the 300-prompt generation table, paired composition effects, matched MCQ discordances and direct-answer family analysis. Each of these three [analysis directories](../when-to-act/results/) contains a readable `tables.md`, a `metrics.csv` and an unrounded `summary.json`. The generation, matched and control plots are written under `when-to-act/figures/{expanded-generation,matched-protocols,direct-answer-controls}/`. The same command rebuilds the six data tables in [tables.json](../when-to-act/paper/tables.json) and the five [manuscript figures](../when-to-act/paper/figures/). It verifies the tables and plotted contents. To compile the V1 PDF with Typst 0.14.2 and the bundled fonts, run from the repository root
+The [CPU workflow](../README.md#reproduce-the-results) rebuilds the 300-prompt generation table, paired composition effects, matched MCQ discordances and direct-answer family analysis. Each of these three [analysis directories](../when-to-act/results/) contains a readable `tables.md`, a `metrics.csv` and an unrounded `summary.json`. The generation, matched and control plots are written under `when-to-act/figures/{expanded-generation,matched-protocols,direct-answer-controls}/`. The same command rebuilds the six data tables in [tables.json](../when-to-act/paper/tables.json) and the five [manuscript figures](../when-to-act/paper/figures/). It verifies the tables and plotted contents. To compile the paper PDF with Typst 0.14.2 and the bundled fonts, run from the repository root
 
 ```bash
 typst compile --creation-timestamp 0 --ignore-system-fonts --font-path when-to-act/paper/fonts when-to-act/paper/main.typ when-to-act/paper/paper.pdf

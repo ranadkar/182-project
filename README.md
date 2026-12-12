@@ -22,20 +22,20 @@ On required prompts, the original 50% adapters selected the supplied call in MCQ
 
 ## Paper and models
 
-The [V1 paper](when-to-act/paper/paper.pdf) and its [Typst source](when-to-act/paper/main.typ) accompany the original results. All ten adapters are in the same gated Hugging Face repository. Sign in to request automatic access. [Model card](https://huggingface.co/rajnadkarni/when-to-act-qwen35-adapters) · [V2 seed 182](https://huggingface.co/rajnadkarni/when-to-act-qwen35-adapters/tree/98f927703e508dad1056eb21540fc55700a4e81e/non50-direct10-seed182) · [V2 seed 183](https://huggingface.co/rajnadkarni/when-to-act-qwen35-adapters/tree/98f927703e508dad1056eb21540fc55700a4e81e/non50-direct10-seed183)
+The [paper](when-to-act/paper/paper.pdf) and its [Typst source](when-to-act/paper/main.typ) cover the original mixtures and the direct-answer ablation. All ten adapters are in the same gated Hugging Face repository. Sign in to request automatic access. [Model card](https://huggingface.co/rajnadkarni/when-to-act-qwen35-adapters) · [V2 seed 182](https://huggingface.co/rajnadkarni/when-to-act-qwen35-adapters/tree/98f927703e508dad1056eb21540fc55700a4e81e/non50-direct10-seed182) · [V2 seed 183](https://huggingface.co/rajnadkarni/when-to-act-qwen35-adapters/tree/98f927703e508dad1056eb21540fc55700a4e81e/non50-direct10-seed183)
 
 ## Reproduce the results
 
 From a shell with Git and [uv](https://github.com/astral-sh/uv), run
 
 ```bash
-git clone --branch release/v2 https://github.com/ranadkar/182-project.git
+git clone --branch main https://github.com/ranadkar/182-project.git
 cd 182-project
 uv sync --locked
 uv run --locked python scripts/reproduce.py
 ```
 
-Both `uv` commands run from the repository root. Once dependencies are installed, the CPU analysis runs offline with Python 3.12. It verifies the frozen predictions, regenerates V1 tables and figures, and recomputes V2’s 48 metric rows with 2,000 paired bootstrap draws. [Generation](when-to-act/results/expanded-generation/tables.md) · [Matched MCQ](when-to-act/results/matched-protocols/tables.md) · [Lookup controls](when-to-act/results/direct-answer-controls/tables.md) · [V2 estimates](when-to-act/results/direct-answer-ablation/metrics.csv)
+Both `uv` commands run from the repository root. Once dependencies are installed, the CPU analysis runs offline with Python 3.12. It verifies the frozen predictions, regenerates the paper’s table data and figures, and recomputes the ablation’s 48 metric rows with 2,000 paired bootstrap draws. Use the generator on `main` for the 10% − 0% and 50% − 0% contrasts in Table 7. [Generation](when-to-act/results/expanded-generation/tables.md) · [Matched MCQ](when-to-act/results/matched-protocols/tables.md) · [Lookup controls](when-to-act/results/direct-answer-controls/tables.md) · [V2 estimates](when-to-act/results/direct-answer-ablation/metrics.csv)
 
 ## Training and inference
 
