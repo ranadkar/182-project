@@ -91,7 +91,7 @@
 = Introduction
 A user asks for the weather on a particular date but omits the city. The unadapted model in our evaluation assumes San Francisco and calls the weather tool. Both 50% non-tool adapters instead ask which city the user means. On a different request, however, one of those models declines a legitimate database lookup for which the unadapted model generates the correct call. Avoiding a call is not always the right outcome.
 
-We measure two first-response errors. _Overcalling_ means attempting a tool call when the annotated next response should be text; _undercalling_ means producing text when a call is required. On When2Call prompts requiring text, the unadapted model attempts a call 47.5% of the time. This rate rises to 91.5% after tool-only fine-tuning, our baseline for comparing mixtures. We ask how replacing tool-call demonstrations with non-tool responses changes both unnecessary-call rate and required-call recall. We expected that adding clarification and inability examples would reduce unnecessary tool calls, and wanted to test whether this would also make the model less likely to call tools when needed.
+We measure two first-response errors. _Overcalling_ means attempting a tool call when the annotated next response should be text; _undercalling_ means producing text when a call is required. We measure both errors using When2Call, a benchmark that specifies whether the appropriate response to each user request is a tool call, a clarification request, or an acknowledgment of inability. On the 200 prompts requiring a text response, the unadapted model attempts a call 47.5% of the time. This rate rises to 91.5% after tool-only fine-tuning, our baseline for comparing mixtures. We ask how replacing tool-call demonstrations with non-tool responses changes both unnecessary-call rate and required-call recall. We expected that adding clarification and inability examples would reduce unnecessary tool calls, and wanted to test whether this would also make the model less likely to call tools when needed.
 
 Our work extends When2Call, which studied training mixtures and compared candidate ranking with generated responses @when2call. We build on these findings by systematically varying the proportion of non-tool examples while keeping the model and training budget fixed. We then compare tool-call decisions and exact-call correctness under both evaluation methods, using the same prompts. Finally, we investigate a case not covered by the official benchmark: requests where the answer is already provided and no tool call is needed. The goal is to better understand the trade-offs introduced by non-tool supervision.
 
@@ -100,9 +100,10 @@ Our work extends When2Call, which studied training mixtures and compared candida
 
 == Learning to use a tool and learning when to wait
 
-Toolformer retains model-proposed API calls whose outputs improve prediction of subsequent tokens @toolformer. That training signal rewards useful external information; it need not distinguish a warranted call from one that guesses a missing argument. A weather tool may be relevant but still unusable when the user has not supplied a city. Our non-tool examples include requests for which asking a question is preferable to inventing a parameter.
+Toolformer retains model-proposed API calls whose outputs improve prediction of subsequent tokens @toolformer. That training signal rewards useful external information; it need not distinguish a warranted call from one that guesses a missing argument. A weather tool may be relevant but still unusable when the user has not supplied a city. To address this, our non-tool examples include requests for which asking a question is preferable to inventing a parameter.
 
-ReAct interleaves reasoning, actions and observations, allowing later steps to correct earlier mistakes @react. Final task success can therefore conceal an unnecessary first lookup; a correct initial call can also be followed by a bad answer. Our evaluation stops at the first assistant response, where the choice to call or wait is observable.
+ReAct interleaves reasoning, actions and observations, allowing later steps to correct earlier mistakes @react. 
+Final task success can therefore conceal an unnecessary first lookup. Conversely, a correct initial call can still be followed by a bad answer. Our evaluation stops at the first assistant response, where the choice to call or wait is observable.
 
 APIGen generates function-calling examples checked for syntax and successful execution @apigen. These positive examples teach a model how to call, not necessarily when to refrain. A dataset in which an advertised function nearly always appears in a successful call may teach that the function's presence is itself a cue to act. Our tool-only condition tests that effect.
 
@@ -110,9 +111,9 @@ APIGen generates function-calling examples checked for syntax and successful exe
 
 Most function-calling benchmarks focus on whether a model selects the right function and arguments. The Berkeley Function Calling Leaderboard (BFCL), for example, checks generated calls against reference functions and supports tasks involving multiple calls or irrelevant tools @bfcl. Other benchmarks, such as τ-bench, evaluate agents over complete interactions by checking whether they reach a desired final state @taubench.
 
-These evaluations capture different aspects of tool use, but do not isolate the first-response decision we study: should the model call a tool in the first place? A model might generate a valid weather lookup while guessing a city the user never supplied. The call could be syntactically correct but still be the wrong response. In that situation, asking for clarification would be more appropriate.
+These evaluations capture different aspects of tool use, but do not isolate the first-response decision we study: should the model call a tool in the first place? For example, a model might generate a valid weather lookup while guessing a city the user never supplied. The call could be syntactically correct but still be the wrong response. In that situation, asking for clarification would be more appropriate.
 
-When2Call addresses this distinction by constructing examples where the correct next response is either a tool call, a clarification request, or an acknowledgment that the available tools cannot complete the task @when2call. Its authors start with BFCL v2 Live questions and modify the request or available tools. For example, removing a required argument turns a valid lookup into a clarification case, while removing a necessary function makes the request impossible to fulfill. The benchmark also includes a direct-answer option in its multiple-choice evaluation. However, because its questions originate from tasks requiring external information, direct answers are never the correct choice. This leaves out cases where the user has already provided the information needed to answer.
+When2Call addresses this distinction by constructing examples where the correct next response is either a tool call, a clarification request, or an acknowledgment that the available tools cannot complete the task @when2call. Its authors start with BFCL v2 Live questions and modify the request or the set of available tools. For example, removing a required argument turns a valid lookup into a clarification case, while removing a necessary function makes the request impossible to fulfill. The benchmark also includes a direct-answer option in its multiple-choice evaluation. However, because its questions originate from tasks requiring external information, direct answers are never the correct choice. This leaves out cases where the user has already provided the information needed to answer.
 
 When2Call evaluates models in two ways: ranking four supplied responses by their conditional log likelihood, and generating a response whose action is classified by a judge @when2call @harness. These procedures test related but different abilities. Ranking supplies the model with complete function names and arguments, while generation requires the model to produce them. We compare both procedures on the same questions and separately check whether generated calls use the correct functions and arguments.
 
@@ -124,21 +125,21 @@ Beyond evaluation, Ross et al. also study how training mixtures affect tool-use 
 
 Other research has examined how training data affects tool-use behavior. ToolACE uses verified synthetic examples to improve function-calling performance @toolace. Chen et al. find that adding non-call examples improves a model's ability to recognize when a function is relevant, although function-calling accuracy can decline slightly @chenfunc. Together, these findings motivate measuring both unnecessary calls and missed required calls rather than relying on a single accuracy score.
 
-An alternative is to make the call decision separately from the language model. Wu et al., for example, estimate whether an available tool is likely to provide useful information @wu. We instead train the generator itself to produce the appropriate response, then measure what it generates without a separate decision gate.
+An alternative is to make the call decision separately from the language model. Wu et al., for example, estimate whether an available tool is likely to provide useful information @wu. We instead train the model itself to produce the appropriate response, then evaluate its outputs without a separate decision gate.
 
-Our focus is also narrower than tool authorization. OverAct studies whether agents take actions beyond what a user has authorized @overact. We study whether the model's next response should be a tool call at all. Our experiments do not execute tools or evaluate permissions.
+An authorized tool call can still be unnecessary. OverAct studies whether agents exceed the permissions users grant them @overact, while we ask whether the model should call a tool at all. Our experiments do not execute tools or check permissions.
 
 == What non-tool examples actually teach
 
-Reducing unwanted behavior can introduce new errors. Safety-tuning research offers a related example: training models to refuse harmful requests can also increase refusals on benign ones @bianchi. XSTest evaluates this problem using benign requests that resemble unsafe ones @xstest. For tool use, the corresponding concern is that a model trained to avoid unnecessary calls might also hesitate when all the required information is available.
+Suppressing one error can introduce another. In safety tuning, for example, training models to refuse harmful requests can also increase refusals on benign ones @bianchi. XSTest evaluates this problem using benign requests that resemble unsafe ones @xstest. The same risk arises in tool use, where a model trained to avoid unnecessary calls may also skip required ones.
 
 The kind of non-tool response matters as well. If a user asks for tomorrow's weather without specifying a city, the model should ask for the city. If no weather tool is available, asking for a city would not solve the problem; the model should explain that it cannot complete the request. Both responses avoid calling a tool, but they serve different purposes. We therefore distinguish clarification from inability rather than treating every non-call response as equivalent.
 
-We also examine a third situation: the user has already supplied the requested fact. In that case, neither clarification nor a tool call is needed. Since the official benchmark contains no correct direct-answer cases, we construct separate lookup tasks to test this behavior.
+A third option is to answer directly when the user has already supplied the requested fact. Since the official benchmark contains no correct direct-answer cases, we construct separate lookup tasks to test this behavior.
 
 To compare training mixtures within our available compute budget, we use LoRA and QLoRA. LoRA trains small adapter matrices while keeping the pretrained model weights fixed @lora. QLoRA combines these adapters with a quantized backbone, reducing memory requirements @qlora. This allows us to train multiple configurations of the same 4B model.
 
-We construct nested training mixtures with the same number of examples and match the number of available tools across replacement pairs. These controls reduce differences unrelated to the training target, but they do not eliminate every confound. Increasing the non-tool share also removes tool-call demonstrations, and the examples can still differ in wording, tool schemas, and response length. Our results therefore describe the effect of replacing one kind of training example with another, rather than isolating the benefit of non-tool supervision alone.
+We construct nested training mixtures with the same number of examples and match the number of available tools across replacement pairs. These controls reduce differences unrelated to the training target, but they do not eliminate every confound. Increasing the non-tool share necessarily removes tool-call demonstrations, and matched examples can still differ in wording, tool schemas, and response length. Our results therefore describe the effect of replacing one kind of training example with another, rather than isolating the benefit of non-tool supervision alone.
 
 
 = Methodology
@@ -147,7 +148,7 @@ We construct nested training mixtures with the same number of examples and match
 
 We construct four training mixtures from NVIDIA's When2Call dataset @release, varying the proportion of non-tool responses while keeping the training size fixed at 1,000 examples. The mixtures contain 0%, 10%, 25%, or 50% non-tool responses, divided equally between clarification and inability examples, with the remaining examples consisting of tool calls.
 
-The release provides a supervised fine-tuning (SFT) file with 15,000 conversations and a preference file with 9,000 user turns, each containing a chosen and rejected response. Because the SFT file contains no explicit tool-call targets, combining it with tool calls from the preference file could introduce formatting differences that reveal the intended response. We therefore use only the preference file's chosen responses, including 3,000 explicit tool calls, and train with supervised fine-tuning rather than a preference-based objective.
+The release provides a supervised fine-tuning (SFT) file with 15,000 conversations and a preference file with 9,000 user turns, each containing a chosen and rejected response. Because the SFT file contains no explicit tool-call targets, mixing it with tool-call examples from the preference file could allow the model to use formatting differences as a cue for when to call a tool. We therefore use only the preference file's chosen responses, including 3,000 explicit tool calls, and train with supervised fine-tuning rather than a preference-based objective.
 
 We identify clarification and inability responses using textual patterns, validate tool calls against their advertised schemas, and normalize tool definitions across examples. After removing overlength examples and near-duplicate questions (RapidFuzz similarity at least 90), including matches against the official evaluation questions, we retain 2,124 tool calls, 2,389 clarifications, and 1,605 inability responses. We reserve 48 development examples, evenly divided across the three classes, to monitor training loss. Official evaluation questions are used only to prevent overlap, and the training configuration and scoring rules were fixed before the initial evaluation.
 
@@ -173,7 +174,7 @@ Qwen3.5-4B interleaves three Gated DeltaNet linear-attention layers with one ful
 == Hyperparameter selection
 We adopted LoRA rank 16, alpha 32, a peak learning rate of $10^(-4)$ and cosine decay from ToolACE and Chen et al. @toolace @chenfunc. Both studies fine-tuned models for function calling, which made their settings a useful starting point despite differences in backbone, batch size and training duration. We held these values fixed across mixtures without a hyperparameter sweep.
 
-To fit our 12 GB RTX 5070 Ti Laptop GPU, we used NF4 weights, gradient checkpointing and one sequence per microbatch. The 1,024-token cap excluded 698 overlength candidates. Accumulating eight gradients per update gave each run 125 updates in one pass over 1,000 examples. Seeds 182 and 183 varied initialization and example order. We used the final checkpoint for every fit (@loss, @params). We used fused AdamW, zero LoRA dropout and weight decay, a five-update linear warmup, and gradient clipping at norm 1 to limit the influence of unusually large gradients.
+To fit our 12 GB RTX 5070 Ti Laptop GPU, we used NF4 weights, gradient checkpointing and one sequence per microbatch. The 1,024-token cap excluded 698 overlength candidates. Accumulating gradients over eight microbatches (effective batch size 8) yielded 125 optimizer updates in a single epoch over 1,000 examples. Seeds 182 and 183 varied initialization and example order. We used the final checkpoint for every fit (@loss, @params). We used fused AdamW, zero LoRA dropout and weight decay, a five-update linear warmup, and gradient clipping at norm 1 to limit the influence of unusually large gradients.
 
 
 == Evaluating decisions, calls and uncertainty
@@ -205,6 +206,7 @@ For the direct-answer cases, we count a response as correct only if it gives the
 
 
 
+#pagebreak(weak: true)
 = Results
 == Training mixtures trade fewer unnecessary calls for more missed calls
 
@@ -249,6 +251,7 @@ At 50% non-tool training, the models selected a tool-call candidate on 99.0% of 
 The difference also appears on non-tool prompts: the balanced models selected a call candidate 47.0% of the time but generated one only 10.0% of the time (+37.0 points; 95% interval +29.4 to +44.2). MCQ four-way accuracy was lower than generation accuracy (65.5% versus 74.0%). The gap persisted without byte normalization (Appendix B), although the comparison does not isolate whether it comes from supplied responses, scoring, or decoding.
 
 
+#pagebreak(weak: true)
 == Models clarify missing identifiers but still call on supplied facts
 
 On our authored lookup tasks, the 50% adapters consistently asked for clarification when the required identifier was missing, but almost always called a tool even when the requested answer was already provided (@controls). Across the 36 supplied-fact requests, the two adapters made 35 and 36 unnecessary calls, compared with 20 for the unadapted model. Neither adapter produced a correct direct answer. At the same time, they generated exact calls on 35 and 36 of the corresponding required lookups.
@@ -290,23 +293,27 @@ On When2Call, however, clarification recall fell from 87.5% to 75.5% (−12.0 po
 
 
 
+#pagebreak(weak: true)
 = Discussion
 
 The first 10% replacement substantially reduced unnecessary calls with a relatively small decrease in required-call recall, while higher non-tool shares increasingly suppressed legitimate calls. Because each non-tool example replaced a tool-call demonstration, we cannot separate the effect of teaching the model when to refrain from the effect of giving it less practice making calls.
 
 Our follow-up experiments show why different kinds of non-tool responses matter. The balanced adapters learned to ask for missing identifiers but still called tools when the requested information was already provided. Replacing some clarification and inability examples with direct-answer demonstrations eliminated these redundant lookups on the authored controls, although one response refused to answer and clarification recall declined on When2Call. Since the replacement both added and removed examples, we cannot isolate which change produced each effect. Nevertheless, the results suggest that training for restraint requires examples of the different situations in which a tool call is unnecessary, rather than treating all non-call responses as equivalent.
 
-Which mixture is preferable depends on the application and the relative cost of unnecessary and missed calls. An unnecessary read-only lookup, for example, has different consequences from an unauthorized transaction. The official When2Call evaluation also gives equal weight to clarification and inability cases and contains no correct direct-answer examples, so its overall metrics may not reflect the distribution of real requests. Our evaluation measures only the first response, without executing tools or observing whether the model eventually completes the task.
+Which mixture is preferable depends on the application and the relative costs of unnecessary versus missed calls. An unnecessary read-only lookup, for example, has different consequences from an unauthorized transaction.
+
+Because candidate ranking can mask missed calls, evaluating generated responses is important for detecting when a model has become too reluctant to use tools. The official When2Call evaluation also gives equal weight to clarification and inability cases and contains no correct direct-answer examples, so its overall metrics may not reflect the distribution of real requests. Our evaluation measures only the first response, without executing tools or observing whether the model eventually completes the task.
 
 Several aspects of the experimental design limit generalization. The original training examples ultimately derive from APIGen, while the official evaluation comes from BFCL Live; our near-duplicate filtering reduces overlap but cannot rule out paraphrases or pretraining exposure. Although we match training size and tool counts, the mixtures still differ in question wording, tool schemas and supervised-token totals. The authored controls cover only 36 lookup families, and both training seeds use the same examples. Consequently, our bootstrap intervals capture variation across evaluation questions rather than uncertainty from independently sampled training sets. Strict exact matching can also penalize alternative arguments that a service might accept.
 
 
 = Conclusion
 
-Replacing 10% of tool-call demonstrations with clarification and inability examples substantially reduced unnecessary calls, with a relatively small decrease in required-call recall. Larger replacements reduced unnecessary calls further but increasingly suppressed legitimate tool use. We also found that ranking supplied tool calls can give a misleading picture of how often a model actually generates them. Finally, our direct-answer experiment showed that avoiding unnecessary calls requires more than teaching clarification and inability: models also need examples of answering when the requested information is already available. Together, these findings highlight the importance of evaluating both unnecessary and missed calls, as well as the different situations in which a tool should not be used.
+Replacing 10% of tool-call demonstrations with clarification and inability examples reduced unnecessary calls by 53.8 percentage points while lowering required-call recall by 4.0 points. Larger replacements reduced unnecessary calls further but increasingly suppressed legitimate tool use. Ranking supplied responses can mask how often a model fails to generate a required tool call. Finally, our direct-answer experiment showed that avoiding unnecessary calls requires more than teaching clarification and inability: models also need examples of answering when the requested information is already available. We recommend evaluating tool-use models on both unnecessary and missed calls, with separate tests for clarification, inability, and direct answers.
 
 
 #pagebreak()
+#show bibliography: set par(spacing: 7.5pt)
 #bibliography("references.bib", style: "ieee", title: [References])
 #pagebreak()
 
@@ -314,6 +321,7 @@ Replacing 10% of tool-call demonstrations with clarification and inability examp
 
 #counter(heading).update(0)
 #set heading(numbering: "A.1")
+#set par(spacing: 7pt)
 
 
 
@@ -333,6 +341,8 @@ The eight original adapters and two direct-answer ablation adapters are availabl
 ) <loss>
 
 All eight original mixture runs completed 125 optimizer updates, with lower mean training loss over the final 25 updates than the first 25. Validation loss was measured on the same 48 held-out development examples to monitor training, but was not used for checkpoint selection. We evaluated the final checkpoint from every run. Because mixtures supervise different response targets, their validation losses are not directly comparable as measures of tool-use performance.
+
+All ten adapter fits were trained on a 12 GB RTX 5070 Ti Laptop GPU, with the eight original mixture runs shown in @loss. The largest recorded PyTorch reserved-memory peak during training was 4,744 MiB.
 
 #figure(
   tab(
@@ -410,14 +420,10 @@ All eight original mixture runs completed 125 optimizer updates, with lower mean
     alignments: (left, left),
     widths: (1.2fr, 3.8fr),
   ),
-  placement: auto,
   caption: [Training configuration, evaluation settings, and software revisions. Hyperparameters were held fixed across mixtures without a tuning sweep.],
 ) <params>
 
-All ten adapter fits were trained on a 12 GB RTX 5070 Ti Laptop GPU, with the eight original mixture runs shown in @loss. The largest recorded PyTorch reserved-memory peak during training was 4,744 MiB.
 
-
-#pagebreak()
 = Additional evaluation results
 
 The per-seed generation results, including invalid tool calls, are reported in @seeds. Excluding the four schema-invalid reference answers discussed in Section 3.4 increases exact-call recall to 63.5% for the unadapted model, 60.9% for the 25% mixture, and 52.6% for the 50% mixture, without changing their relative ordering.
@@ -432,13 +438,7 @@ The per-seed generation results, including invalid tool calls, are reported in @
 
 Although the 0% and 10% mixtures had the same mean exact-call recall, they did not succeed on identical questions. At 10%, one previously exact call became a missed call in each seed, while newly correct calls offset these losses. This observation comes from a post hoc inspection of the saved predictions.
 
-#figure(
-  pic(
-    "confusion",
-    "Four-by-four confusion matrices for all nine models. Rows are gold acts and columns are predicted acts.",
-  ),
-  caption: [Free-generation counts on the same 300 official prompts, shown separately for every fit. Rows are gold acts and columns are predictions. Within each supported row, darker shading indicates a larger fraction of the 100 cases. The gray direct-answer row has zero gold support. "Ask" denotes clarification, "Unable" denotes inability, and each panel identifies its model and seed. At the 50% mixture, missed required calls most often become clarifications.],
-) <conf>
+The 160-token generation limit was reached by 27 outputs from the unadapted model and four outputs per 50% adapter, potentially affecting their response classifications.
 
 Paired changes in false-call rate, required-call recall, and exact-call recall appear in @deltas. Trained-mixture comparisons use the same seed pairs, while the unadapted NF4 model provides a separate reference.
 
@@ -452,8 +452,13 @@ Paired changes in false-call rate, required-call recall, and exact-call recall a
 
 The MCQ results vary with score normalization. For the 50% adapters, unnormalized log likelihood selected calls on 94.5% of required prompts and 33.5% of non-tool prompts, compared with 99.0% and 47.0% under byte normalization. The gap between MCQ ranking and free generation therefore persists under both scoring methods. Restricting the required-call comparison to the 96 schema-valid references also leaves a 31.3 percentage-point difference (95% interval +22.1 to +40.2).
 
-The 160-token generation limit was reached by 27 outputs from the unadapted model and four outputs per 50% adapter, potentially affecting their response classifications.
-
+#figure(
+  pic(
+    "confusion",
+    "Four-by-four confusion matrices for all nine models. Rows are gold acts and columns are predicted acts.",
+  ),
+  caption: [Free-generation counts on the same 300 official prompts, shown separately for every fit. Rows are gold acts and columns are predictions. Within each supported row, darker shading indicates a larger fraction of the 100 cases. The gray direct-answer row has zero gold support. "Ask" denotes clarification, "Unable" denotes inability, and each panel identifies its model and seed. At the 50% mixture, missed required calls most often become clarifications.],
+) <conf>
 
 #pagebreak()
 = Direct-answer ablation details <direct-appendix>
@@ -487,7 +492,6 @@ The matched MCQ diagnostic used the same 300 prompts and four candidate continua
 We also checked the reliability of the evaluation judgments. In a model-assisted review of 54 generated outputs, the judgments agreed with the deterministic parser on all 54 binary call decisions and 52 of 54 four-way classifications. Of the 71 correct direct answers after the intervention, 38 were credited automatically and 33 after model-assisted review. Across the original and ablated conditions, 35 outputs required review (33 accepted and two rejected), representing 29 distinct response–target pairs. A team member subsequently checked all 29 pairs without finding scoring disagreements. The human check was retrospective; no separate blinded human annotation of the full evaluation set was collected.
 
 
-#pagebreak()
 = Generative AI use
 
 *Codex.* We used OpenAI Codex to help write and debug experiment, evaluation and analysis scripts, check reproducibility, and plot results from saved model outputs and training logs. Codex also reviewed drafts and helped revise the text and Typst source.
